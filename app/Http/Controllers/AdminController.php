@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Services\MediaStorage;
+use App\Services\UserMailNotifier;
 
 use App\Models\User;
 use App\Models\Article;
@@ -128,6 +129,7 @@ class AdminController extends Controller
         ]);
 
         $user->block($request->reason);
+        UserMailNotifier::accountBlocked($user, $request->reason);
         Cache::forget('admin_dashboard_stats');
 
         return redirect()->back()->with('success', 'Utilisateur bloqué avec succès.');
@@ -139,6 +141,7 @@ class AdminController extends Controller
     public function unblockUser(User $user)
     {
         $user->unblock();
+        UserMailNotifier::accountUnblocked($user);
         Cache::forget('admin_dashboard_stats');
 
         return redirect()->back()->with('success', 'Utilisateur débloqué avec succès.');
@@ -201,10 +204,11 @@ class AdminController extends Controller
             'parent_message_id' => null,
         ]);
         $message->recipients()->sync([$user->id]);
+        UserMailNotifier::shopCertified($user, $from, $until);
 
         return redirect()->back()->with(
             'success',
-            "Utilisateur certifié du {$fromLabel} au {$untilLabel}. Un message a été envoyé dans sa messagerie."
+            "Utilisateur certifié du {$fromLabel} au {$untilLabel}. Un message et un email lui ont été envoyés."
         );
     }
 
@@ -310,6 +314,7 @@ class AdminController extends Controller
     {
         $article->approve();
         $this->sendArticleNotification($article, 'approved');
+        UserMailNotifier::articleModerated($article, 'approved');
         Cache::forget('admin_dashboard_stats');
 
         return redirect()->back()->with('success', 'Article approuvé avec succès.');
@@ -332,6 +337,7 @@ class AdminController extends Controller
 
         $article->requestModification($reason);
         $this->sendArticleNotification($article, 'to_modify', $reason);
+        UserMailNotifier::articleModerated($article, 'to_modify', $reason);
         Cache::forget('admin_dashboard_stats');
 
         return redirect()
@@ -355,6 +361,7 @@ class AdminController extends Controller
 
         $article->block($reason);
         $this->sendArticleNotification($article, 'blocked', $reason);
+        UserMailNotifier::articleModerated($article, 'blocked', $reason);
         Cache::forget('admin_dashboard_stats');
 
         return redirect()->back()->with('success', 'Article bloqué avec succès.');
@@ -452,6 +459,7 @@ class AdminController extends Controller
             $article->approve();
             $this->sendArticleNotification($article, 'approved');
         }
+        UserMailNotifier::articlesModerated($articles, 'approved');
         Cache::forget('admin_dashboard_stats');
 
         return redirect()->back()->with(
@@ -477,6 +485,7 @@ class AdminController extends Controller
             $article->block($request->reason);
             $this->sendArticleNotification($article, 'blocked', $request->reason);
         }
+        UserMailNotifier::articlesModerated($articles, 'blocked', $request->reason);
         Cache::forget('admin_dashboard_stats');
 
         return redirect()->back()->with('success', count($request->article_ids) . ' articles bloqués avec succès.');
