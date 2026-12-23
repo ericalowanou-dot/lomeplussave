@@ -23,12 +23,11 @@
                class="promo-modal__media"
                target="_blank"
                rel="nofollow noopener"
-               onclick="return typeof handlePubliciteClick === 'function' ? handlePubliciteClick(event, {{ $promoPopup->id }}) : true;">
+               onclick="typeof trackPubliciteClick === 'function' && trackPubliciteClick({{ $promoPopup->id }});">
                 <img src="{{ $promoPopup->image_url }}"
                      alt="{{ $promoPopup->titre ?? 'Promotion' }}"
                      class="promo-modal__image promo-image"
                      loading="eager"
-                     onload="typeof trackPubliciteView === 'function' && trackPubliciteView({{ $promoPopup->id }})"
                      onerror="this.src='{{ asset('images/placeholder.png') }}';">
             </a>
         @else
@@ -37,7 +36,6 @@
                      alt="{{ $promoPopup->titre ?? 'Promotion' }}"
                      class="promo-modal__image promo-image"
                      loading="eager"
-                     onload="typeof trackPubliciteView === 'function' && trackPubliciteView({{ $promoPopup->id }})"
                      onerror="this.src='{{ asset('images/placeholder.png') }}';">
             </div>
         @endif
@@ -79,17 +77,6 @@
                 method: 'POST',
                 headers: { 'X-CSRF-TOKEN': token, 'Content-Type': 'application/json' }
             }).catch(() => {});
-        }
-    }
-    if (typeof handlePubliciteClick !== 'function') {
-        function handlePubliciteClick(event, publiciteId) {
-            if (event.target && (event.target.classList.contains('promo-image') || event.target.classList.contains('publicite-image'))) {
-                trackPubliciteClick(publiciteId);
-                return true;
-            }
-            event.preventDefault();
-            event.stopPropagation();
-            return false;
         }
     }
 </script>

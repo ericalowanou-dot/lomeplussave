@@ -86,31 +86,6 @@ class SousCategorieController extends Controller
         }
     }
 
-
-
-
-
-
-
-
-
-
-
-
-    public function edit(SousCategorie $sousCategorie)
-    {
-        $categories = Categorie::all();
-        return view('admin.souscategories.edit', compact('sousCategorie', 'categories'));
-    }
-
-
-
-
-
-
-
-
-
     public function update(Request $request, SousCategorie $sousCategorie)
     {
         try {

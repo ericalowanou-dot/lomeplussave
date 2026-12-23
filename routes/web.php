@@ -263,7 +263,6 @@ Route::prefix('admin')->middleware(['auth', 'admin'])->name('admin.')->group(fun
 
     // Gestion des sous-catégories (admin)
     Route::get('/souscategories', [SousCategorieController::class, 'index'])->name('souscategories.index');
-    Route::get('/souscategories/{sousCategorie}/edit', [SousCategorieController::class, 'edit'])->name('souscategories.edit');
     Route::post('/souscategories', [SousCategorieController::class, 'store'])->name('souscategories.store');
     Route::put('/souscategories/{sousCategorie}', [SousCategorieController::class, 'update'])->name('souscategories.update');
     Route::delete('/souscategories/{sousCategorie}', [SousCategorieController::class, 'destroy'])->name('souscategories.destroy');

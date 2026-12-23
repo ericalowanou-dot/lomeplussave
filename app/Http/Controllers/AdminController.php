@@ -539,7 +539,7 @@ class AdminController extends Controller
 
         // Créer le message
         $message = \App\Models\Message::create([
-            'sender_id' => 1, // ID de l'administrateur système
+            'sender_id' => auth()->id(), // L'administrateur qui modère
             'subject' => $subject,
             'body' => $body,
         ]);

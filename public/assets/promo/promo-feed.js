@@ -1,7 +1,22 @@
 ﻿(function () {
+    // Une vue par pub et par page, quand elle est réellement visible à l'écran
+    // (la liste contient aussi des copies masquées pour les autres tailles d'écran).
+    const seen = new Set();
+    const viewObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            viewObserver.unobserve(entry.target);
+            const id = entry.target.dataset.itemId;
+            if (seen.has(id)) return;
+            seen.add(id);
+            if (typeof trackPubliciteView === 'function') trackPubliciteView(id);
+        });
+    }, { threshold: 0.5 });
+
     function initFeed(root) {
         if (!root || root.dataset.promoReady === '1') return;
         root.dataset.promoReady = '1';
+        root.querySelectorAll('[data-item-id]').forEach((el) => viewObserver.observe(el));
 
         const duration = parseInt(root.dataset.duration || '4500', 10);
         root.style.setProperty('--promo-duration', duration + 'ms');
@@ -96,7 +111,7 @@
         function scheduleNext() {
             stopAuto();
             root.classList.remove('is-paused');
-            if (!isMobileMode() || !isVisibleFeed() || slides.length < 2 || document.hidden) return;
+            if (!root.isConnected || !isMobileMode() || !isVisibleFeed() || slides.length < 2 || document.hidden) return;
 
             timer = setTimeout(() => {
                 scrollToIndex(index + 1);
@@ -177,11 +192,9 @@
         boot();
     }
 
-    document.addEventListener('partial:reloaded', () => {
-        document.querySelectorAll('[data-promo-feed]').forEach((el) => {
-            delete el.dataset.promoReady;
-        });
-        boot();
-    });
+    // Filtres, recherche et pagination remplacent la liste en AJAX : initialiser les nouveaux carrousels
+    new MutationObserver(() => {
+        if (document.querySelector('[data-promo-feed]:not([data-promo-ready="1"])')) boot();
+    }).observe(document.body, { childList: true, subtree: true });
 })();
 

@@ -7,6 +7,10 @@
 
 @include('partials.search-feedback')
 
+@if($showPromoFeed)
+    @include('partials.publicites-feed-assets')
+@endif
+
 @if($articles->isEmpty())
     <p class="text-center" style="color: red; font-weight: bold;">Aucun résultat trouvé.</p>
 @else
@@ -142,14 +146,15 @@
             </div> <!-- fin col -->
 
             @if($showPromoFeed)
-                {{-- Section pubs après 3 lignes (6 / 9 / 12 selon le nombre de colonnes) --}}
-                @if($loop->iteration === 6)
+                {{-- Section pubs après 3 lignes (6 / 9 / 12 selon le nombre de colonnes),
+                     ou en fin de liste s'il y a moins d'annonces --}}
+                @if($loop->iteration === min(6, $loop->count))
                     @include('partials.publicites-feed', ['feedVisibilityClass' => 'd-md-none', 'feedId' => $feedIdPrefix . '-mobile'])
                 @endif
-                @if($loop->iteration === 9)
+                @if($loop->iteration === min(9, $loop->count))
                     @include('partials.publicites-feed', ['feedVisibilityClass' => 'd-none d-md-block d-lg-none', 'feedId' => $feedIdPrefix . '-tablet'])
                 @endif
-                @if($loop->iteration === 12)
+                @if($loop->iteration === min(12, $loop->count))
                     @include('partials.publicites-feed', ['feedVisibilityClass' => 'd-none d-lg-block', 'feedId' => $feedIdPrefix . '-desktop'])
                 @endif
 

@@ -44,7 +44,6 @@
                                          alt="{{ $publicite->titre ?? 'Promotion' }}"
                                          class="promo-feed__image promo-image"
                                          loading="{{ $index === 0 ? 'eager' : 'lazy' }}"
-                                         onload="typeof trackPubliciteView === 'function' && trackPubliciteView({{ $publicite->id }})"
                                          onerror="this.src='{{ asset('images/placeholder.png') }}';">
                                 </a>
                             @else
@@ -52,7 +51,6 @@
                                      alt="{{ $publicite->titre ?? 'Promotion' }}"
                                      class="promo-feed__image promo-image"
                                      loading="{{ $index === 0 ? 'eager' : 'lazy' }}"
-                                     onload="typeof trackPubliciteView === 'function' && trackPubliciteView({{ $publicite->id }})"
                                      onerror="this.src='{{ asset('images/placeholder.png') }}';">
                             @endif
                         </article>
@@ -84,7 +82,6 @@
                                      alt="{{ $publicite->titre ?? 'Promotion' }}"
                                      class="promo-feed__image promo-image"
                                      loading="lazy"
-                                     onload="typeof trackPubliciteView === 'function' && trackPubliciteView({{ $publicite->id }})"
                                      onerror="this.src='{{ asset('images/placeholder.png') }}';">
                             </a>
                         @else
@@ -92,7 +89,6 @@
                                  alt="{{ $publicite->titre ?? 'Promotion' }}"
                                  class="promo-feed__image promo-image"
                                  loading="lazy"
-                                 onload="typeof trackPubliciteView === 'function' && trackPubliciteView({{ $publicite->id }})"
                                  onerror="this.src='{{ asset('images/placeholder.png') }}';">
                         @endif
                     </article>
@@ -105,40 +101,4 @@
     </section>
 </div>
 
-@once
-<link rel="stylesheet" href="{{ asset('css/promo-feed.css') }}">
-<script src="{{ asset('assets/promo/promo-feed.js') }}" defer></script>
-<script>
-    if (typeof trackPubliciteView !== 'function') {
-        function trackPubliciteView(publiciteId) {
-            const token = document.querySelector('meta[name="csrf-token"]')?.content;
-            if (!token) return;
-            fetch(`/spotlight/${publiciteId}/view`, {
-                method: 'POST',
-                headers: { 'X-CSRF-TOKEN': token, 'Content-Type': 'application/json' }
-            }).catch(() => {});
-        }
-    }
-    if (typeof trackPubliciteClick !== 'function') {
-        function trackPubliciteClick(publiciteId) {
-            const token = document.querySelector('meta[name="csrf-token"]')?.content;
-            if (!token) return;
-            fetch(`/spotlight/${publiciteId}/click`, {
-                method: 'POST',
-                headers: { 'X-CSRF-TOKEN': token, 'Content-Type': 'application/json' }
-            }).catch(() => {});
-        }
-    }
-    // Tracking clic sans bloquer la navigation (handlePubliciteClick global peut preventDefault)
-    document.addEventListener('click', function (e) {
-        const link = e.target.closest?.('[data-promo-link][data-promo-id]');
-        if (!link) return;
-        const id = link.getAttribute('data-promo-id');
-        if (id && typeof trackPubliciteClick === 'function') {
-            trackPubliciteClick(id);
-        }
-        // Ne jamais empêcher le href
-    }, true);
-</script>
-@endonce
 @endif

@@ -29,6 +29,7 @@
     function openModal(root) {
         root.hidden = false;
         document.body.classList.add('promo-modal-open');
+        if (typeof trackPubliciteView === 'function') trackPubliciteView(root.dataset.promoId);
     }
 
     function closeModal(root) {
