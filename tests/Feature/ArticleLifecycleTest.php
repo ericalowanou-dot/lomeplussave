@@ -315,4 +315,20 @@ class ArticleLifecycleTest extends TestCase
             ->assertSee('Mon annonce en attente')
             ->assertDontSee('Annonce d un autre');
     }
+
+    public function test_all_selected_photos_are_sent_and_saved(): void
+    {
+        $seller = $this->seller();
+
+        // Le formulaire envoie toutes les photos : fd.set() n'en gardait qu'une.
+        $form = $this->actingAs($seller)->get(route('articles.create'))->assertOk()->getContent();
+        $this->assertStringContainsString('fd.append(input.name', $form);
+        $this->assertStringNotContainsString('fd.set(input.name', $form);
+
+        $this->actingAs($seller)->post(route('articles.store'), $this->articleData([
+            'photos' => array_map(fn ($i) => \Illuminate\Http\UploadedFile::fake()->image("p{$i}.jpg", 100, 100), range(1, 6)),
+        ]))->assertSessionHasNoErrors();
+
+        $this->assertSame(6, \App\Models\Article::sole()->photosCount());
+    }
 }

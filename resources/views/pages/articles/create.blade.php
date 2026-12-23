@@ -1628,11 +1628,14 @@
                     return out;
                 };
 
+                // Tous les champs s'appellent « photos[] » : vider une fois puis ajouter chaque photo
+                // (fd.set() remplacerait la précédente et une seule photo serait envoyée).
+                fd.delete('photos[]');
                 for (let i = 0; i < fileInputs.length; i++) {
                     const input = fileInputs[i];
                     if (input.files && input.files[0]) {
                         const compressed = await compress(input.files[0]);
-                        fd.set(input.name, compressed, compressed.name || 'photo.jpg');
+                        fd.append(input.name, compressed, compressed.name || 'photo.jpg');
                     }
                 }
 
