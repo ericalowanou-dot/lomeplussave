@@ -55,7 +55,7 @@ class MediaStorage
             throw new \InvalidArgumentException("Dossier d'images non autorisé : {$directory}");
         }
 
-        $extension = strtolower($file->getClientOriginalExtension() ?: $file->extension() ?: 'jpg');
+        $extension = self::safeExtension($file, $directory);
         $filename = now()->format('YmdHis') . '_' . Str::random(16) . '.' . $extension;
 
         $optimized = $profile === 'raw' ? null : self::optimizeToTemp($file, $profile, $filename);
@@ -78,6 +78,27 @@ class MediaStorage
         }
 
         return $directory . '/' . $filename;
+    }
+
+    /**
+     * Extension du fichier enregistré. Celle envoyée par le navigateur n'est gardée que si
+     * c'est une extension d'image : sinon une fausse image « .html » ou « .php6 » serait
+     * publiée telle quelle sur le site. SVG réservé aux catégories (envoyées par l'admin).
+     */
+    private static function safeExtension(UploadedFile $file, string $directory): string
+    {
+        $allowed = ImageOptimizer::ARTICLE_EXTENSIONS;
+        if (in_array($directory, ['categories/images', 'souscategories/images'], true)) {
+            $allowed[] = 'svg';
+        }
+
+        foreach ([$file->getClientOriginalExtension(), (string) $file->extension()] as $extension) {
+            if (in_array(strtolower($extension), $allowed, true)) {
+                return strtolower($extension);
+            }
+        }
+
+        return 'jpg';
     }
 
     /** Efface un fichier, seulement s'il est dans un des dossiers d'images du site. */

@@ -3779,7 +3779,7 @@
 
                                         <img src="${comment.user.avatar}" 
 
-                                             alt="${comment.user.name}" 
+                                             alt="${escapeHtml(comment.user.name)}" 
 
                                              class="comment-avatar"
 
@@ -3853,7 +3853,7 @@
 
                                 div.textContent = text;
 
-                                return div.innerHTML;
+                                return div.innerHTML.replace(/"/g, '&quot;').replace(/'/g, '&#039;');
 
                             }
 
@@ -5654,29 +5654,35 @@
 
         // Fonction pour convertir les URLs en liens cliquables
 
-        function convertUrlsToLinks(text) {
-
-            // Expression régulière pour détecter les URLs
-
+        // (le texte vient des vendeurs : on ne le réinterprète jamais comme du HTML)
+        function convertUrlsToLinks(root) {
             const urlRegex = /(https?:\/\/[^\s]+|www\.[^\s]+|[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}[^\s]*)/g;
+            const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+            const textNodes = [];
+            while (walker.nextNode()) textNodes.push(walker.currentNode);
 
-            return text.replace(urlRegex, function(url) {
+            textNodes.forEach(function(node) {
+                const text = node.nodeValue;
+                const fragment = document.createDocumentFragment();
+                let last = 0;
 
-                let href = url;
-
-                if (!url.match(/^https?:\/\//)) {
-
-                    href = 'http://' + url;
-
+                for (const match of text.matchAll(urlRegex)) {
+                    const url = match[0];
+                    const link = document.createElement('a');
+                    link.href = /^https?:\/\//.test(url) ? url : 'http://' + url;
+                    link.target = '_blank';
+                    link.rel = 'noopener noreferrer';
+                    link.textContent = url;
+                    fragment.append(text.slice(last, match.index), link);
+                    last = match.index + url.length;
                 }
 
-                return '<a href="' + href + '" target="_blank" rel="noopener noreferrer">' + url + '</a>';
-
+                if (last > 0) {
+                    fragment.append(text.slice(last));
+                    node.replaceWith(fragment);
+                }
             });
-
         }
-
-
 
         // Fonction pour gérer le "lire plus/lire moins"
 
@@ -5700,7 +5706,7 @@
 
             // Convertir les URLs en liens
 
-            descriptionText.innerHTML = convertUrlsToLinks(descriptionText.innerHTML);
+            convertUrlsToLinks(descriptionText);
 
 
 

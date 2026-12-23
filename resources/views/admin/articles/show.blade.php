@@ -148,16 +148,16 @@
                 <div class="admin-card-body">
                     <div class="d-grid gap-2">
                         @if($article->status === 'pending')
-                            <button type="button" class="btn btn-success" onclick="approveArticle({{ $article->id }}, '{{ addslashes($article->titre) }}')">
+                            <button type="button" class="btn btn-success" onclick="approveArticle({{ $article->id }}, {{ Js::from($article->titre) }})">
                                 <i class="fas fa-check me-2"></i> Approuver l'article
                             </button>
                         @endif
                         @if($article->status !== 'blocked')
-                            <button type="button" class="btn btn-warning" onclick="blockArticle({{ $article->id }}, '{{ addslashes($article->titre) }}')">
+                            <button type="button" class="btn btn-warning" onclick="blockArticle({{ $article->id }}, {{ Js::from($article->titre) }})">
                                 <i class="fas fa-ban me-2"></i> Bloquer l'article
                             </button>
                         @endif
-                        <button type="button" class="btn btn-danger" onclick="deleteArticle({{ $article->id }}, '{{ addslashes($article->titre) }}')">
+                        <button type="button" class="btn btn-danger" onclick="deleteArticle({{ $article->id }}, {{ Js::from($article->titre) }})">
                             <i class="fas fa-trash me-2"></i> Supprimer l'article
                         </button>
                         <a href="{{ $article->url }}" class="btn btn-outline-primary" target="_blank">

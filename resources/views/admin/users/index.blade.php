@@ -133,7 +133,7 @@
                                     <form method="POST" action="{{ route('admin.users.add-coins', $user) }}" style="display:inline-flex; gap:6px; align-items:center;">
                                         @csrf
                                         <input type="number" name="amount" min="1" class="form-control form-control-sm" placeholder="Qté" style="width:90px;">
-                                        <button type="submit" class="btn btn-sm btn-success" title="Ajouter des coins" onclick="return confirm('Ajouter des coins à {{ $user->name }} ?')">
+                                        <button type="submit" class="btn btn-sm btn-success" title="Ajouter des coins" onclick="return confirm('Ajouter des coins à ' + {{ Js::from($user->name) }} + ' ?')">
                                             <i class="fas fa-coins"></i>
                                         </button>
                                     </form>
@@ -148,13 +148,13 @@
                                         </form>
                                     @else
                                         <button type="button" class="btn-action btn-sm btn-block" 
-                                                onclick="blockUser({{ $user->id }}, '{{ $user->name }}')">
+                                                onclick="blockUser({{ $user->id }}, {{ Js::from($user->name) }})">
                                             <i class="fas fa-ban"></i>
                                         </button>
                                     @endif
                                     
                                     <button type="button" class="btn-action btn-sm btn-delete" 
-                                            onclick="deleteUser({{ $user->id }}, '{{ $user->name }}')">
+                                            onclick="deleteUser({{ $user->id }}, {{ Js::from($user->name) }})">
                                         <i class="fas fa-trash"></i>
                                     </button>
                                 </div>
@@ -195,7 +195,7 @@
                                 <form method="POST" action="{{ route('admin.users.add-coins', $user) }}" style="display:inline-flex; gap:6px; align-items:center;">
                                     @csrf
                                     <input type="number" name="amount" min="1" class="form-control form-control-sm" placeholder="Qté" style="width:90px;">
-                                    <button type="submit" class="btn btn-sm btn-success" title="Ajouter des coins" onclick="return confirm('Ajouter des coins à {{ $user->name }} ?')">
+                                    <button type="submit" class="btn btn-sm btn-success" title="Ajouter des coins" onclick="return confirm('Ajouter des coins à ' + {{ Js::from($user->name) }} + ' ?')">
                                         <i class="fas fa-coins"></i>
                                     </button>
                                 </form>
@@ -210,13 +210,13 @@
                                     </form>
                                 @else
                                     <button type="button" class="btn-action btn-sm btn-block" 
-                                            onclick="blockUser({{ $user->id }}, '{{ $user->name }}')">
+                                            onclick="blockUser({{ $user->id }}, {{ Js::from($user->name) }})">
                                         <i class="fas fa-ban"></i>
                                     </button>
                                 @endif
                                 
                                 <button type="button" class="btn-action btn-sm btn-delete" 
-                                        onclick="deleteUser({{ $user->id }}, '{{ $user->name }}')">
+                                        onclick="deleteUser({{ $user->id }}, {{ Js::from($user->name) }})">
                                     <i class="fas fa-trash"></i>
                                 </button>
                             </div>

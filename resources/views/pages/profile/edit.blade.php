@@ -406,6 +406,20 @@
                 @error('email')<div class="invalid-feedback">{{ $message }}</div>@enderror
             </div>
 
+            <div class="profile-field" id="emailPasswordField" @unless($errors->has('email_password')) style="display:none" @endunless>
+                <label for="email_password">Mot de passe actuel <span class="text-danger">*</span></label>
+                <input type="password" id="email_password" name="email_password"
+                       class="form-control @error('email_password') is-invalid @enderror" autocomplete="current-password">
+                @error('email_password')<div class="invalid-feedback">{{ $message }}</div>@enderror
+                <small class="text-muted">Demandé pour changer d'email.</small>
+            </div>
+            <script>
+                document.getElementById('email').addEventListener('input', function () {
+                    const changed = this.value.trim() !== @json($user->email);
+                    document.getElementById('emailPasswordField').style.display = changed ? '' : 'none';
+                });
+            </script>
+
             <div class="profile-field">
                 <label for="telephone">Téléphone <span class="text-danger">*</span></label>
                 <div class="phone-field">

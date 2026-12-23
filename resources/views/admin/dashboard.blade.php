@@ -199,6 +199,13 @@ function blockArticle(articleId) {
     const REFRESH_INTERVAL = 30000; // 30 secondes
     let refreshInterval;
 
+    // Noms, titres et emails viennent des membres : jamais insérés comme du HTML
+    function escapeHtml(value) {
+        const div = document.createElement('div');
+        div.textContent = value ?? '';
+        return div.innerHTML.replace(/"/g, '&quot;').replace(/'/g, '&#039;');
+    }
+
     async function refreshDashboard() {
         try {
             const response = await fetch('{{ route("admin.dashboard") }}', {
@@ -283,9 +290,9 @@ function blockArticle(articleId) {
 
         tbody.innerHTML = articles.map(article => `
             <tr>
-                <td><strong>${article.titre.length > 30 ? article.titre.substring(0, 30) + '...' : article.titre}</strong></td>
-                <td>${article.user_name}</td>
-                <td>${article.sous_categorie_nom}</td>
+                <td><strong>${escapeHtml(article.titre.length > 30 ? article.titre.substring(0, 30) + '...' : article.titre)}</strong></td>
+                <td>${escapeHtml(article.user_name)}</td>
+                <td>${escapeHtml(article.sous_categorie_nom)}</td>
                 <td>${article.created_at}</td>
                 <td>
                     <div class="action-buttons">
@@ -327,9 +334,9 @@ function blockArticle(articleId) {
         listGroup.innerHTML = users.map(user => `
             <div class="list-group-item d-flex justify-content-between align-items-center">
                 <div>
-                    <strong>${user.name}</strong>
+                    <strong>${escapeHtml(user.name)}</strong>
                     <br>
-                    <small class="text-muted">${user.email}</small>
+                    <small class="text-muted">${escapeHtml(user.email)}</small>
                 </div>
                 <div>
                     ${user.is_blocked 

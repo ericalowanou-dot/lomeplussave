@@ -61,7 +61,7 @@
                         <strong>{{ $categorie->nom }}</strong>
                     </div>
                     <div class="actions">
-                        <button class="btn btn-sm btn-warning" onclick="openEditModal({{ $categorie->id }}, '{{ $categorie->nom }}')">Modifier</button>
+                        <button class="btn btn-sm btn-warning" onclick="openEditModal({{ $categorie->id }}, {{ Js::from($categorie->nom) }})">Modifier</button>
                         <button class="btn btn-sm btn-danger" onclick="deleteCategory({{ $categorie->id }})">Supprimer</button>
                     </div>
                 </div>

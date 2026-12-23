@@ -75,6 +75,10 @@ class AppServiceProvider extends ServiceProvider
         RateLimiter::for('api', fn (Request $request) => Limit::perMinute(120)->by($request->user()?->id ?: $request->ip()));
         RateLimiter::for('api-auth', fn (Request $request) => Limit::perMinute(10)->by(strtolower((string) $request->input('email')) . '|' . $request->ip()));
 
+        // Site : freine les inscriptions et demandes de mot de passe en masse. Limite large,
+        // car beaucoup de téléphones partagent la même adresse IP chez les opérateurs.
+        RateLimiter::for('comptes', fn (Request $request) => Limit::perMinutes(10, 20)->by($request->path() . '|' . $request->ip()));
+
         // Les listeners de notifications admin (app/Listeners) sont enregistrés par la
         // découverte automatique de Laravel 11 : ne pas les ajouter ici avec Event::listen,
         // sinon chaque notification est créée deux fois.

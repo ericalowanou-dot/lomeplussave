@@ -69,6 +69,8 @@ class NewPasswordController extends Controller
                     'remember_token' => Str::random(60),
                 ])->save();
 
+                app(\App\Services\AccountService::class)->revokeOtherAccess($user);
+
                 event(new PasswordReset($user));
             }
         );
@@ -107,7 +109,7 @@ class NewPasswordController extends Controller
             } else {
                 $solutions = [
                     'Vérifiez que tous les champs sont correctement remplis',
-                    'Le mot de passe doit contenir au moins 6 caractères',
+                    'Le mot de passe doit contenir au moins 8 caractères',
                     'Assurez-vous que les deux champs de mot de passe correspondent'
                 ];
             }

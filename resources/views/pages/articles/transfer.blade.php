@@ -12,13 +12,9 @@
     <form method="POST" action="{{ route('articles.doTransfer', $article) }}">
         @csrf
         <div class="mb-3">
-            <label for="user_id" class="form-label">Transférer à l'utilisateur</label>
-            <select name="user_id" id="user_id" class="form-control" required>
-                <option value="">— Choisir un utilisateur —</option>
-                @foreach($users as $u)
-                    <option value="{{ $u->id }}" {{ old('user_id') == $u->id ? 'selected' : '' }}>{{ $u->name }} ({{ $u->email }})</option>
-                @endforeach
-            </select>
+            <label for="email" class="form-label">Email du compte qui recevra l'annonce</label>
+            <input type="email" name="email" id="email" class="form-control @error('email') is-invalid @enderror" value="{{ old('email') }}" required autocomplete="off">
+            @error('email')<div class="invalid-feedback">{{ $message }}</div>@enderror
         </div>
         <div class="d-flex gap-2">
             <button type="submit" class="btn btn-primary">Transférer</button>

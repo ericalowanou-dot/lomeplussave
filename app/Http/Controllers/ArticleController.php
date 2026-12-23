@@ -398,9 +398,8 @@ class ArticleController extends Controller
     {
         Gate::authorize('transfer', $article);
 
-        $users = User::where('id', '!=', auth()->id())->orderBy('name')->get(['id', 'name', 'email']);
-
-        return view('pages.articles.transfer', compact('article', 'users'));
+        // Pas de liste des membres ici : elle montrait leurs emails à n'importe quel vendeur
+        return view('pages.articles.transfer', compact('article'));
     }
 
     public function doTransfer(Request $request, Article $article, ArticleService $articles)
@@ -409,23 +408,24 @@ class ArticleController extends Controller
 
         try {
             $request->validate([
-                'user_id' => 'required|exists:users,id',
+                'email' => 'required|string|email|exists:users,email',
             ], [
-                'user_id.required' => 'Veuillez sélectionner un utilisateur.',
-                'user_id.exists' => 'L\'utilisateur sélectionné n\'existe pas.',
+                'email.required' => 'Indiquez l\'email du nouveau propriétaire.',
+                'email.email' => 'Cet email n\'est pas valide.',
+                'email.exists' => 'Aucun compte n\'utilise cet email.',
             ]);
         } catch (\Illuminate\Validation\ValidationException $e) {
             return back()
                 ->withErrors($e->errors())
                 ->with('error_solutions', [
-                    'Sélectionnez un utilisateur valide dans la liste',
+                    'Demandez à cette personne l\'email exact de son compte',
                     'Vérifiez que l\'utilisateur existe dans le système',
                 ])
                 ->withInput();
         }
 
         try {
-            $articles->transfer($article, User::findOrFail($request->user_id));
+            $articles->transfer($article, User::where('email', $request->email)->firstOrFail());
 
             return redirect()->route('mes_annonces')->with('success', 'Article transféré avec succès.');
         } catch (\Exception $e) {

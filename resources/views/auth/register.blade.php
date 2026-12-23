@@ -191,12 +191,12 @@
                                 <div class="field-error">
                                     <strong>{{ $message }}</strong>
                                     <p style="margin-top: 8px; font-size: 14px; color: #6b7280;">
-                                        💡 <strong>Solution :</strong> Ajoutez des caractères pour atteindre 6 caractères minimum.
+                                        💡 <strong>Solution :</strong> Ajoutez des caractères pour atteindre 8 caractères minimum.
                                     </p>
                                 </div>
                             @enderror
                             <ul class="password-rules">
-                                <li id="cond-length">• Au moins 6 caractères</li>
+                                <li id="cond-length">• Au moins 8 caractères</li>
                                 {{-- Autres critères de mot de passe fort commentés - à réactiver plus tard
                                 <small class="password-strength" id="passwordStrength"></small>
                                 <li id="cond-upper">• Une majuscule</li>
@@ -417,17 +417,17 @@
                 });
             });
 
-            // Validation simplifiée du mot de passe - seulement 6 caractères minimum
+            // Validation simplifiée du mot de passe - seulement 8 caractères minimum
             const passwordInput = document.getElementById('password');
             const lengthRule = document.getElementById('cond-length');
             
             if (passwordInput) {
                 passwordInput.addEventListener('input', () => {
                     const value = passwordInput.value || '';
-                    const minLength = 6;
+                    const minLength = 8;
                     const isValid = value.length >= minLength;
                     
-                    // Mise à jour visuelle de la règle "Au moins 6 caractères"
+                    // Mise à jour visuelle de la règle "Au moins 8 caractères"
                     if (lengthRule) {
                         lengthRule.classList.toggle('valid', isValid);
                     }
@@ -460,7 +460,7 @@
                 passwordInput.addEventListener('input', () => {
                     const value = passwordInput.value || '';
                     const checks = {
-                        length: value.length >= 6,
+                        length: value.length >= 8,
                         upper: /[A-Z]/.test(value),
                         lower: /[a-z]/.test(value),
                         digit: /\d/.test(value),

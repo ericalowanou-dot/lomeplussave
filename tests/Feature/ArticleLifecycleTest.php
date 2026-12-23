@@ -252,7 +252,7 @@ class ArticleLifecycleTest extends TestCase
 
         $this->actingAs($seller)->get(route('articles.transfer', $article))->assertOk();
         $this->actingAs($seller)
-            ->post(route('articles.doTransfer', $article), ['user_id' => $buyer->id])
+            ->post(route('articles.doTransfer', $article), ['email' => $buyer->email])
             ->assertRedirect(route('mes_annonces'));
 
         $this->assertSame($buyer->id, $article->refresh()->user_id);

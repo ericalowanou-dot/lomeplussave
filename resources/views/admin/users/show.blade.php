@@ -134,7 +134,7 @@
                             <form method="POST" action="{{ route('admin.users.add-coins', $user) }}" class="d-flex gap-2">
                                 @csrf
                                 <input type="number" name="amount" min="1" class="form-control form-control-sm" placeholder="Quantité" style="max-width:90px;">
-                                <button type="submit" class="btn btn-success btn-sm flex-grow-1" onclick="return confirm('Ajouter des coins à {{ addslashes($user->name) }} ?')">
+                                <button type="submit" class="btn btn-success btn-sm flex-grow-1" onclick="return confirm('Ajouter des coins à ' + {{ Js::from($user->name) }} + ' ?')">
                                     <i class="fas fa-coins me-1"></i> Valider
                                 </button>
                             </form>
@@ -172,7 +172,7 @@
                                 </div>
                                 <button type="submit"
                                         class="btn btn-primary btn-sm"
-                                        onclick="return confirm('Certifier {{ addslashes($user->name) }} et lui envoyer un message ?')">
+                                        onclick="return confirm('Certifier ' + {{ Js::from($user->name) }} + ' et lui envoyer un message ?')">
                                     <i class="fas fa-award me-1"></i>
                                     {{ (int) $user->certifie === 1 ? 'Mettre à jour la certification' : 'Certifier' }}
                                 </button>
@@ -182,7 +182,7 @@
                                     @csrf
                                     <button type="submit"
                                             class="btn btn-outline-secondary btn-sm w-100"
-                                            onclick="return confirm('Retirer la certification de {{ addslashes($user->name) }} ?')">
+                                            onclick="return confirm('Retirer la certification de ' + {{ Js::from($user->name) }} + ' ?')">
                                         <i class="fas fa-times-circle me-1"></i> Retirer la certification
                                     </button>
                                 </form>
@@ -197,11 +197,11 @@
                                 </button>
                             </form>
                         @else
-                            <button type="button" class="btn btn-outline-warning w-100" onclick="blockUser({{ $user->id }}, '{{ addslashes($user->name) }}')">
+                            <button type="button" class="btn btn-outline-warning w-100" onclick="blockUser({{ $user->id }}, {{ Js::from($user->name) }})">
                                 <i class="fas fa-ban me-1"></i> Bloquer l'utilisateur
                             </button>
                         @endif
-                        <button type="button" class="btn btn-outline-danger w-100" onclick="deleteUser({{ $user->id }}, '{{ addslashes($user->name) }}')">
+                        <button type="button" class="btn btn-outline-danger w-100" onclick="deleteUser({{ $user->id }}, {{ Js::from($user->name) }})">
                             <i class="fas fa-trash me-1"></i> Supprimer le compte
                         </button>
                     </div>
@@ -374,11 +374,11 @@
                                                     </form>
                                                 @endif
                                                 @if($article->status !== 'blocked')
-                                                    <button type="button" class="btn btn-outline-warning" title="Bloquer" onclick="blockArticle({{ $article->id }}, '{{ addslashes($article->titre) }}')">
+                                                    <button type="button" class="btn btn-outline-warning" title="Bloquer" onclick="blockArticle({{ $article->id }}, {{ Js::from($article->titre) }})">
                                                         <i class="fas fa-ban"></i>
                                                     </button>
                                                 @endif
-                                                <button type="button" class="btn btn-outline-danger" title="Supprimer" onclick="deleteArticle({{ $article->id }}, '{{ addslashes($article->titre) }}')">
+                                                <button type="button" class="btn btn-outline-danger" title="Supprimer" onclick="deleteArticle({{ $article->id }}, {{ Js::from($article->titre) }})">
                                                     <i class="fas fa-trash"></i>
                                                 </button>
                                             </div>

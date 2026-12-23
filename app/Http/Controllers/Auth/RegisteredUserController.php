@@ -8,7 +8,7 @@ use App\Services\AccountService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
-// use Illuminate\Validation\Rules; // Commenté - validation simplifiée à 6 caractères minimum
+// use Illuminate\Validation\Rules; // Commenté - validation simplifiée à 8 caractères minimum
 use Illuminate\View\View;
 
 class RegisteredUserController extends Controller
@@ -42,7 +42,7 @@ class RegisteredUserController extends Controller
                 ->with('error_solutions', [
                     'Vérifiez que tous les champs sont correctement remplis',
                     'Assurez-vous que l\'email n\'est pas déjà utilisé',
-                    'Le mot de passe doit contenir au moins 6 caractères',
+                    'Le mot de passe doit contenir au moins 8 caractères',
                     'Vérifiez que les numéros de téléphone sont valides'
                 ])
                 ->withInput();

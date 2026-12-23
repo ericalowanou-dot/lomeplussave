@@ -20,7 +20,7 @@ class AuthController extends Controller
 {
     public function register(Request $request, AccountService $accounts): JsonResponse
     {
-        $data = $request->validate(AccountService::registrationRules() + [
+        $data = $request->validate(AccountService::registrationRules(6) + [
             'telephone' => ['required', 'string', 'max:20'],
             'whatsapp' => ['required', 'string', 'max:20'],
             'device_name' => ['nullable', 'string', 'max:100'],

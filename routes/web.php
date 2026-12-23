@@ -99,7 +99,7 @@ Route::middleware(['auth', 'check.blocked'])->group(function(){
     Route::put('/articles/{article}', [ArticleController::class, 'update'])->name('articles.update');
     Route::delete('/articles/{article}', [ArticleController::class, 'destroy'])->name('articles.destroy');
     Route::get('/articles/{article}/transfer', [ArticleController::class, 'transfer'])->name('articles.transfer');
-    Route::post('/articles/{article}/transfer', [ArticleController::class, 'doTransfer'])->name('articles.doTransfer');
+    Route::post('/articles/{article}/transfer', [ArticleController::class, 'doTransfer'])->middleware('throttle:comptes')->name('articles.doTransfer');
     
     Route::get('/mes-annonces', [AnnonceController::class, 'index'])->name('mes_annonces'); // Pour qu'un vendeur voit ses annonces
     Route::get('/annonce/{id}', [AnnonceController::class, 'show'])->name('annonce.show');
@@ -122,7 +122,7 @@ Route::middleware(['auth', 'check.blocked'])->group(function () {
 
 
 // Gestion des catégories / sous-catégories (admin uniquement — routes legacy)
-Route::middleware(['auth', 'admin'])->group(function () {
+Route::middleware(['auth', 'check.blocked', 'admin'])->group(function () {
     Route::post('/categorie/store', [CategorieController::class, 'index'])->name('Categorie.store');
     Route::post('/categories', [CategorieController::class, 'store'])->name('categories.create');
     Route::post('/sous-categories', [SousCategorieController::class, 'store'])->name('sous_categories.store');
@@ -192,7 +192,7 @@ Route::get('/a-propos', [AboutController::class, 'index'])->name('about');
 // Route::delete('/categories/{id}', [CategorieController::class, 'destroy'])->name('categories.destroy');
 
 // Routes d'administration
-Route::prefix('admin')->middleware(['auth', 'admin'])->name('admin.')->group(function () {
+Route::prefix('admin')->middleware(['auth', 'check.blocked', 'admin'])->name('admin.')->group(function () {
     // Dashboard
     Route::get('/', [AdminController::class, 'dashboard'])->name('dashboard');
 

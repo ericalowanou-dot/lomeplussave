@@ -3,6 +3,9 @@
     RewriteEngine On
     RewriteBase /
 
+    # Dossiers de photos : jamais de page web ni de script, même déposé avant le correctif
+    RewriteRule ^(articles|users|categories|souscategories|media|publicites|advertisements|uploads|storage)/.*\.(php[0-9]*|pht|phtml|phar|phps|s?html?|xhtml|xht|xml|js|cgi|pl|py|sh)$ - [F,L,NC]
+
     # Si fichier ou dossier n'existe pas → redirige vers index.php
     RewriteCond %{REQUEST_FILENAME} !-f
     RewriteCond %{REQUEST_FILENAME} !-d
