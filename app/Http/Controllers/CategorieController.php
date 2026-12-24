@@ -39,7 +39,7 @@ class CategorieController extends Controller
     {
         $request->validate([
             'nom' => 'required|unique:categories|max:255',
-            'image' => 'nullable|image|mimes:jpeg,png,jpg,gif,svg,webp,bmp|max:5120',
+            'image' => 'nullable|image:allow_svg|mimes:jpeg,png,jpg,gif,svg,webp,bmp|max:5120',
             'description' => 'nullable|string',
         ]);
 
@@ -147,7 +147,7 @@ class CategorieController extends Controller
         try {
             $request->validate([
                 'nom' => 'required|string|max:255',
-                'photo' => 'nullable|image|mimes:jpeg,png,jpg,gif,svg,webp,bmp|max:5120',
+                'photo' => 'nullable|image:allow_svg|mimes:jpeg,png,jpg,gif,svg,webp,bmp|max:5120',
             ], [
                 'nom.required' => 'Le nom de la catégorie est obligatoire.',
                 'nom.max' => 'Le nom ne peut pas dépasser 255 caractères.',
@@ -207,7 +207,7 @@ class CategorieController extends Controller
         try {
             $request->validate([
                 'nom' => 'required|string|max:255',
-                'image' => 'nullable|image|mimes:jpeg,png,jpg,gif,svg,webp,bmp|max:5120',
+                'image' => 'nullable|image:allow_svg|mimes:jpeg,png,jpg,gif,svg,webp,bmp|max:5120',
             ], [
                 'nom.required' => 'Le nom de la catégorie est obligatoire.',
                 'nom.max' => 'Le nom ne peut pas dépasser 255 caractères.',

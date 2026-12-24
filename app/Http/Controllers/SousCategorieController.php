@@ -34,7 +34,7 @@ class SousCategorieController extends Controller
             $request->validate([
                 'nom' => 'required|string|max:255',
                 'categorie_id' => 'required|exists:categories,id',
-                'image' => 'nullable|image|mimes:jpeg,png,jpg,gif,svg,webp,bmp|max:5120',
+                'image' => 'nullable|image:allow_svg|mimes:jpeg,png,jpg,gif,svg,webp,bmp|max:5120',
             ], [
                 'nom.required' => 'Le nom de la sous-catégorie est obligatoire.',
                 'nom.max' => 'Le nom ne peut pas dépasser 255 caractères.',
@@ -92,7 +92,7 @@ class SousCategorieController extends Controller
             $request->validate([
                 'nom' => 'required|string|max:255',
                 'categorie_id' => 'required|exists:categories,id',
-                'image' => 'nullable|image|mimes:jpeg,png,jpg,gif,svg,webp,bmp|max:5120',
+                'image' => 'nullable|image:allow_svg|mimes:jpeg,png,jpg,gif,svg,webp,bmp|max:5120',
             ], [
                 'nom.required' => 'Le nom de la sous-catégorie est obligatoire.',
                 'nom.max' => 'Le nom ne peut pas dépasser 255 caractères.',
