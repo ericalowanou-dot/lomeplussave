@@ -107,8 +107,9 @@ Route::middleware(['auth', 'check.blocked'])->group(function(){
 require __DIR__.'/auth.php'; 
 
 
+// Laravel envoie ici un membre déjà connecté qui ouvre /login ou /register
 Route::get('/dashboard', function () {
-    return view('dashboard');
+    return redirect()->route(auth()->user()->isAdmin() ? 'admin.dashboard' : 'articles.index');
 })->middleware(['auth', 'verified', 'check.blocked'])->name('dashboard');
 
 Route::middleware(['auth', 'check.blocked'])->group(function () {
